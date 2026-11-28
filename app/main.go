@@ -64,9 +64,8 @@ func main() {
 
 		messages = append(messages, choice.Message.ToParam())
 
-		fmt.Println(resp.Choices[0].Message.Content)
-
 		if len(choice.Message.ToolCalls) == 0 {
+			fmt.Println(resp.Choices[0].Message.Content)
 			break
 		}
 
