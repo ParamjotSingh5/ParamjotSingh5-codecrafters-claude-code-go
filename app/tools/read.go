@@ -40,8 +40,6 @@ func (r *ReadTool) Execute(input json.RawMessage) (string, error) {
 		return "", fmt.Errorf("invalid input: %w", err)
 	}
 
-	fmt.Printf("Reading file: %s", params.FilePath)
-
 	data, err := os.ReadFile(params.FilePath)
 
 	if err != nil {
