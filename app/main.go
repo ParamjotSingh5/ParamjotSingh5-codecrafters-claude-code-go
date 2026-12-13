@@ -33,6 +33,7 @@ func main() {
 
 	toolManager := tools.NewManager()
 	toolManager.Register(&tools.ReadTool{})
+	toolManager.Register(&tools.WriteTool{})
 
 	client := openai.NewClient(option.WithAPIKey(apiKey), option.WithBaseURL(baseUrl))
 
