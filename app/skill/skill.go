@@ -132,6 +132,8 @@ func (m *Manager) LoadSkills() {
 		}
 
 		m.skills[skill.Name()] = skill
+
+		log.Printf("Added skill: %s, skill desc: %s, skill body: %s", skill.Name(), skill.Description(), skill.Body())
 	}
 }
 
