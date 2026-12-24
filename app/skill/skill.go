@@ -99,6 +99,9 @@ func (m *Manager) ToAdvertiseSkills() string {
 	var skillFrontMatter strings.Builder
 
 	for _, skill := range m.skills {
+
+		fmt.Println("appending skill frontmatter: " + "- " + skill.Name() + ": " + skill.Description())
+
 		skillFrontMatter.WriteString("- " + skill.Name() + ": " + skill.Description())
 	}
 
