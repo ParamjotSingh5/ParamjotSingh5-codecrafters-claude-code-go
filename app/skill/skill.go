@@ -115,12 +115,16 @@ func (m *Manager) LoadSkills() {
 		log.Fatal(err)
 	}
 
+	fmt.Println("Found following skill files: " + string(rune(len(entries))))
+
 	for _, entry := range entries {
 		if entry.IsDir() {
 			continue
 		}
 
 		fileContent, err := os.ReadFile(entry.Name())
+
+		fmt.Println("Parsing skill: " + entry.Name())
 
 		if err != nil {
 			log.Fatal(err)
