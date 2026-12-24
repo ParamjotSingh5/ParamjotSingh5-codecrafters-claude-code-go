@@ -111,10 +111,11 @@ func (m *Manager) ToAdvertiseSkills() string {
 func (m *Manager) LoadSkills() {
 	entries, err := os.ReadDir(".claude/skills")
 
+	log.Printf("Found skill files count: %d", len(entries))
+
 	if err != nil {
 		log.Fatal(err)
 	}
-
 
 	for _, entry := range entries {
 		if entry.IsDir() {
