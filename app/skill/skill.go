@@ -128,6 +128,7 @@ func (m *Manager) LoadSkills() {
 		skill, err := ParseSkill(string(fileContent))
 
 		if err != nil {
+			log.Panic("Error reading skill file content: " + skill.Name())
 			return
 		}
 
@@ -135,6 +136,8 @@ func (m *Manager) LoadSkills() {
 
 		log.Printf("Added skill: %s, skill desc: %s, skill body: %s", skill.Name(), skill.Description(), skill.Body())
 	}
+
+	log.Printf("Total skills loaded: %d", len(m.skills))
 }
 
 func (m *Manager) Register(skill Skill) {
