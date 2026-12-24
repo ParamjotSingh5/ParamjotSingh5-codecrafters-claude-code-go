@@ -111,8 +111,6 @@ func (m *Manager) ToAdvertiseSkills() string {
 func (m *Manager) LoadSkills() {
 	entries, err := os.ReadDir(".claude/skills")
 
-	log.Printf("Found skill files count: %d", len(entries))
-
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -122,8 +120,6 @@ func (m *Manager) LoadSkills() {
 		fileName := ".claude/skills/" + entry.Name() + "/SKILL.md"
 
 		fileContent, err := os.ReadFile(fileName)
-
-		log.Printf("Raed file name: %s, \n file content: %s", fileName, fileContent)
 
 		if err != nil {
 			log.Fatal(err)
