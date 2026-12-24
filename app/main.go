@@ -42,6 +42,8 @@ func main() {
 
 	client := openai.NewClient(option.WithAPIKey(apiKey), option.WithBaseURL(baseUrl))
 
+	fmt.Println(skillManager.ToAdvertiseSkills())
+
 	messages := []openai.ChatCompletionMessageParamUnion{
 		openai.SystemMessage(skillManager.ToAdvertiseSkills()),
 		openai.UserMessage(prompt),
