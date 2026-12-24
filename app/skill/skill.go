@@ -100,9 +100,7 @@ func (m *Manager) ToAdvertiseSkills() string {
 
 	for _, skill := range m.skills {
 
-		fmt.Println("appending skill frontmatter: " + "- " + skill.Name() + ": " + skill.Description())
-
-		skillFrontMatter.WriteString("- " + skill.Name() + ": " + skill.Description())
+		skillFrontMatter.WriteString("- " + skill.Name() + ": " + skill.Description() + "\n")
 	}
 
 	return accessibleSkills + skillFrontMatter.String()
@@ -133,11 +131,7 @@ func (m *Manager) LoadSkills() {
 		}
 
 		m.skills[skill.Name()] = skill
-
-		log.Printf("Added skill: %s, skill desc: %s, skill body: %s", skill.Name(), skill.Description(), skill.Body())
 	}
-
-	log.Printf("Total skills loaded: %d", len(m.skills))
 }
 
 func (m *Manager) Register(skill Skill) {

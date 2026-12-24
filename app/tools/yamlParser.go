@@ -18,7 +18,6 @@ type Parser struct {
 }
 
 type YAMLParser struct {
-
 }
 
 func preprocess(input string) ([]Line, error) {
@@ -124,8 +123,13 @@ func (p *Parser) parseMap(indent int) (map[string]any, error) {
 				}
 
 				result[key] = nested
+			} else {
+				result[key] = nil
 			}
+		} else {
+			result[key] = p.parseScaler(valStr)
 		}
+
 	}
 
 	return result, nil

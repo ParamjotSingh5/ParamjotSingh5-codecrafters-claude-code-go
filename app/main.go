@@ -4,7 +4,6 @@ import (
 	"context"
 	"flag"
 	"fmt"
-	"log"
 	"os"
 
 	"github.com/codecrafters-io/claude-code-starter-go/app/adapter"
@@ -42,8 +41,6 @@ func main() {
 	skillManager.LoadSkills()
 
 	client := openai.NewClient(option.WithAPIKey(apiKey), option.WithBaseURL(baseUrl))
-
-	log.Printf("Skills to advertise text: %s", skillManager.ToAdvertiseSkills())
 
 	messages := []openai.ChatCompletionMessageParamUnion{
 		openai.SystemMessage(skillManager.ToAdvertiseSkills()),
