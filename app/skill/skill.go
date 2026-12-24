@@ -118,11 +118,12 @@ func (m *Manager) LoadSkills() {
 	}
 
 	for _, entry := range entries {
-		if entry.IsDir() {
-			continue
-		}
 
-		fileContent, err := os.ReadFile(entry.Name())
+		fileName := entry.Name() +"/"+ entry.Name()
+
+		fileContent, err := os.ReadFile(fileName)
+
+		log.Printf("Raed file name: %s, \n file content: %s", fileName, fileContent)
 
 		if err != nil {
 			log.Fatal(err)
