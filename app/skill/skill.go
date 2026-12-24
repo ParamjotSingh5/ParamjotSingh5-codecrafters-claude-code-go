@@ -109,7 +109,7 @@ func (m *Manager) ToAdvertiseSkills() string {
 }
 
 func (m *Manager) LoadSkills() {
-	entries, err := os.ReadDir(".claude/skills/")
+	entries, err := os.ReadDir(".claude/skills")
 
 	if err != nil {
 		log.Fatal(err)
