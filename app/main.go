@@ -7,6 +7,7 @@ import (
 	"os"
 
 	"github.com/codecrafters-io/claude-code-starter-go/app/adapter"
+	"github.com/codecrafters-io/claude-code-starter-go/app/skill"
 	"github.com/codecrafters-io/claude-code-starter-go/app/tools"
 	"github.com/openai/openai-go/v3"
 	"github.com/openai/openai-go/v3/option"
@@ -36,9 +37,13 @@ func main() {
 	toolManager.Register(&tools.WriteTool{})
 	toolManager.Register(&tools.BashTool{})
 
+	skillManager := skill.NewManager()
+	skillManager.LoadSkills()
+
 	client := openai.NewClient(option.WithAPIKey(apiKey), option.WithBaseURL(baseUrl))
 
 	messages := []openai.ChatCompletionMessageParamUnion{
+		openai.SystemMessage(skillManager.ToAdvertiseSkills()),
 		openai.UserMessage(prompt),
 	}
 
