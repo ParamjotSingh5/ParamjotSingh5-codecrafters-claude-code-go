@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/codecrafters-io/claude-code-starter-go/app/adapter"
 	"github.com/codecrafters-io/claude-code-starter-go/app/skill"
@@ -41,6 +42,16 @@ func main() {
 	skillManager.LoadSkills()
 
 	client := openai.NewClient(option.WithAPIKey(apiKey), option.WithBaseURL(baseUrl))
+
+	if strings.HasPrefix(prompt, "/") {
+
+		for _, s := range skillManager.List() {
+			if prompt[1:] == s.Name() {
+				prompt = s.Body()
+				break
+			}
+		}
+	}
 
 	messages := []openai.ChatCompletionMessageParamUnion{
 		openai.SystemMessage(skillManager.ToAdvertiseSkills()),
