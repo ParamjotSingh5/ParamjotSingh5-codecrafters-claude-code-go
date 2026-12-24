@@ -119,7 +119,7 @@ func (m *Manager) LoadSkills() {
 
 	for _, entry := range entries {
 
-		fileName := entry.Name() +"/"+ entry.Name()
+		fileName := entry.Name() + "/SKILL.md"
 
 		fileContent, err := os.ReadFile(fileName)
 
