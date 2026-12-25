@@ -3,7 +3,6 @@ package tools
 import (
 	"encoding/json"
 	"fmt"
-	"log"
 	"os/exec"
 )
 
@@ -43,8 +42,6 @@ func (b BashTool) Execute(input json.RawMessage) (string, error) {
 
 	// bash -c lets the command use pipes, &&, redirects and globs.
 	// cmd.Dir is not set, so the command runs in the program's working directory.
-
-	log.Printf("Command to execute: %s", params.Command)
 
 	out, err := exec.Command("bash", "-c", params.Command).CombinedOutput()
 
