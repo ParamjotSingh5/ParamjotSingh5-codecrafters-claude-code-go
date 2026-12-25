@@ -46,8 +46,30 @@ func main() {
 	if strings.HasPrefix(prompt, "/") {
 
 		for _, s := range skillManager.List() {
-			if prompt[1:] == s.Name() {
-				prompt = s.Body()
+
+			skillWithArgs := strings.Split(prompt[1:], " ")
+			skillName, argsList, _ := strings.Cut(prompt[1:], " ")
+
+			if skillName == s.Name() {
+				if len(skillWithArgs) == 1 {
+					prompt = s.Body()
+					break
+				}
+
+				argsPlacedSkillBody := s.Body()
+
+				for idx, args := range skillWithArgs[1:] {
+
+					argsIdx := fmt.Sprintf("$ARGUMENTS[%d]", idx)
+					numberIdx := fmt.Sprintf("$%d", idx)
+
+					argsPlacedSkillBody = strings.ReplaceAll(argsPlacedSkillBody, argsIdx, args)
+					argsPlacedSkillBody = strings.ReplaceAll(argsPlacedSkillBody, numberIdx, args)
+				}
+
+				argsPlacedSkillBody = strings.ReplaceAll(argsPlacedSkillBody, "$ARGUMENTS", argsList)
+
+				prompt = argsPlacedSkillBody
 				break
 			}
 		}
