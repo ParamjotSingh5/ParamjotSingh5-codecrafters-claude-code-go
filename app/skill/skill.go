@@ -110,7 +110,7 @@ func (m *Manager) LoadSkills() {
 	entries, err := os.ReadDir(".claude/skills")
 
 	if err != nil {
-		log.Fatal(err)
+		log.Printf("No skills to load, going with flow.")
 	}
 
 	for _, entry := range entries {
